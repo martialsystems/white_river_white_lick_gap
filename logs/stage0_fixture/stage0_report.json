@@ -1,0 +1,61 @@
+{
+  "stage": "0",
+  "fixture": true,
+  "question": "Does lagged White Lick 00060 plus Nora + Fall Creek + Eagle beat that stack at Centerton on the same WY2019 to 2020 split?",
+  "lag_days": 1,
+  "lag1_locked": true,
+  "skill": {
+    "persistence_target": {
+      "rmse_cfs": 249.94320233503555,
+      "mae_cfs": 164.4258496741119
+    },
+    "nora_fc_eagle": {
+      "rmse_cfs": 189.05055864948895,
+      "mae_cfs": 130.49316575508746,
+      "coef_nora": 1.1783028098325115,
+      "coef_fall_creek": 0.8721215931096479,
+      "coef_eagle_creek": 0.9941352661582838,
+      "intercept": 145.42225718185603,
+      "lag_days": 1
+    },
+    "nora_fc_eagle_wl": {
+      "rmse_cfs": 36.05394594880469,
+      "mae_cfs": 26.62368844964176,
+      "coef_nora": 1.0612256033452148,
+      "coef_fall_creek": 0.8420655817030025,
+      "coef_eagle_creek": 1.0848822509009715,
+      "coef_white_lick": 1.2619605175129125,
+      "intercept": -2.140380891525865,
+      "lag_days": 1
+    },
+    "nwm_cited": {
+      "rmse_cfs": 2414.32,
+      "source": "fa2e315"
+    }
+  },
+  "verdict": "white_lick_beats_stack_and_persistence",
+  "predictor_sites": [
+    "03351000",
+    "03352500",
+    "03353500",
+    "03353800"
+  ],
+  "label_sites": [
+    "03354000"
+  ],
+  "white_lick_name": "WHITE LICK CREEK AT MOORESVILLE, IN",
+  "eagle_stack_rmse_cfs_cited": 1607.310143497027,
+  "eagle_stack_mae_cfs_cited": 822.939471722204,
+  "eagle_gap_citation": "8e4fdca",
+  "eagle_pers_citation": "ea1c0e1",
+  "fall_creek_citation": "962d503",
+  "nwm_centerton_rmse_cfs_cited": 2414.32,
+  "nwm_citation": "fa2e315",
+  "p_sfha_feature": false,
+  "figures": [
+    "hydrograph.png",
+    "contributions.png"
+  ],
+  "n_days": 1553,
+  "source": "fixture"
+}
