@@ -20,6 +20,7 @@ def test_readme_opens_with_the_question() -> None:
     assert "03353500" in text
     assert "03354000" in text
     assert "fa2e315" in text
+    assert "5c7607f" in text
     assert "8e4fdca" in text
     assert "962d503" in text
     assert "ea1c0e1" in text

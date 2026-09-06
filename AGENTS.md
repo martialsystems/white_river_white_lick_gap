@@ -2,7 +2,7 @@
 
 Public GitHub. MIT. Question: Does lagged White Lick 00060 plus Nora + Fall Creek + Eagle beat that stack at Centerton on the same WY2019 to 2020 split?
 
-Live: 1,447 / 700 vs stack 1,607 / 823 vs persistence 1,795 / 810. Control matches `8e4fdca`. OLS White Lick 3.04; Eagle weight -0.35. Not a pour.
+Science lock: `5c7607f`. Live: 1,447 / 700 vs stack 1,607 / 823 vs persistence 1,795 / 810. Control matches `8e4fdca`. OLS White Lick 3.04; Eagle weight -0.35. Not a pour.
 
 Site: 03353800 WHITE LICK CREEK AT MOORESVILLE, IN. 03353670 Brownsburg is complete and unused. Empty or late Mooresville 00060 stops. No Brownsburg swap. No invented tributary.
 

@@ -2,7 +2,7 @@
 
 Does lagged White Lick 00060 plus Nora + Fall Creek + Eagle beat that stack at Centerton on the same WY2019 to 2020 split?
 
-Yes on RMSE and MAE. Adding White Lick drops holdout RMSE from 1,607 to 1,447 and MAE from 823 to 700. Persistence at Centerton is 1,795 / 810. NWM v2.1 is 2,414 (`fa2e315`). The control stack matches [Eagle Creek gap](https://github.com/martialsystems/white_river_eagle_creek_gap) `8e4fdca` on this matrix. The fixture is not the result.
+Yes on RMSE and MAE. Adding White Lick drops holdout RMSE from 1,607 to 1,447 and MAE from 823 to 700. Persistence at Centerton is 1,795 / 810. NWM v2.1 is 2,414 (`fa2e315`). The control stack matches [Eagle Creek gap](https://github.com/martialsystems/white_river_eagle_creek_gap) `8e4fdca` on this matrix. Science lock: `5c7607f`. The fixture is not the result.
 
 OLS White Lick weight 3.04. Eagle weight goes to -0.35 when White Lick is in the fit. That is collinear OLS, not a pour and not a closed reach. Other laterals below Indianapolis stay unasked. Fall Creek (`962d503`), Eagle vs persistence (`ea1c0e1`), Anderson-Nora (`58859be`) stay frozen.
 

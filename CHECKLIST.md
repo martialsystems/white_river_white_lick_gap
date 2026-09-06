@@ -1,6 +1,6 @@
 # Operator checklist
 
-1. Stage 0 fixture green before live NWIS.
+1. Live science is `5c7607f`. RMSE 1,447 vs 1,607 vs 1,795. MAE 700 vs 823 vs 810. Control matches `8e4fdca`. Do not re-fit.
 2. White Lick site is 03353800 WHITE LICK CREEK AT MOORESVILLE, IN. Brownsburg 03353670 is documented and unused.
 3. Lag is 1 calendar day. Train-only OLS. Same holdout as Eagle / Fall Creek / NWM-error.
 4. Control is Nora+Fall Creek+Eagle and must match `8e4fdca` (1,607 / 823). Cite NWM 2,414. Do not download NWM.

@@ -2,7 +2,7 @@
 
 Question: Does lagged White Lick 00060 plus Nora + Fall Creek + Eagle beat that stack at Centerton on the same WY2019 to 2020 split?
 
-The fixture is not the result. Live holdout: White Lick plus the stack 1,447 RMSE / 700 MAE versus stack 1,607 / 823 versus persistence 1,795 / 810.
+The fixture is not the result. Live science is `5c7607f`. Holdout: White Lick plus the stack 1,447 RMSE / 700 MAE versus stack 1,607 / 823 versus persistence 1,795 / 810.
 
 Control is Nora + Fall Creek + Eagle lag-1 OLS at Centerton and must match `8e4fdca` on this matrix: 1,607 RMSE / 823 MAE. Persistence is Centerton lag-1 00060 (1,795 / 810). NWM Centerton 2,414 (`fa2e315`) is cited, not recomputed. This repo does not download NWM.
 
