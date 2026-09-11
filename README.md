@@ -22,9 +22,9 @@ Lag is 1 calendar day. Train-only OLS. Holdout 2018-10-01 to 2020-12-31. cfs, no
 
 Figure 1. Centerton 00060, Centerton lag 1 d, Nora+Fall Creek+Eagle, plus White Lick. cfs. 1,447 beats 1,607 and 1,795 on RMSE. 700 beats 823 and 810 on MAE.
 
-![Figure 2. Stack vs White Lick contributions](logs/nora_live/contributions.png)
+![Figure 2. Centerton RMSE and MAE](logs/nora_live/contributions.png)
 
-Figure 2. Holdout OLS contributions at Centerton: Nora plus Fall Creek plus Eagle versus White Lick. Weights 0.94, 0.61, -0.35, 3.04. Not a routing mass balance.
+Figure 2. Centerton holdout. Plus White Lick 1,447 / 700 beats the stack 1,607 / 823 and yesterday 1,795 / 810. OLS weights stay in the table, including Eagle -0.35.
 
 ## Stage 0
 

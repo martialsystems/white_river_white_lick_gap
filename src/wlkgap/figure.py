@@ -70,19 +70,48 @@ def write_contributions(dest: Path, *, fit: dict[str, Any], title: str, subtitle
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import numpy as np
 
-    ho = fit["holdout"]
-    stem = ho["stack_contrib_cfs"]
-    wl = ho["white_lick_contrib_cfs"]
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    ax.scatter(stem, wl, s=8, c="#1b6ca8", alpha=0.45, linewidths=0)
-    ax.axhline(0.0, color="#888888", lw=0.6)
-    ax.axvline(0.0, color="#888888", lw=0.6)
-    ax.set_xlabel("Nora + Fall Creek + Eagle lag-1 contribution (cfs)")
-    ax.set_ylabel("White Lick lag-1 contribution (cfs)")
-    ax.set_title(title, fontsize=10)
+    sk = fit["skill"]
+    labels = ["yesterday", "Nora+FC+Eagle", "plus White Lick", "NWM cited"]
+    rmse = [
+        float(sk["persistence_target"]["rmse_cfs"]),
+        float(sk["nora_fc_eagle"]["rmse_cfs"]),
+        float(sk["nora_fc_eagle_wl"]["rmse_cfs"]),
+        float(sk["nwm_cited"]["rmse_cfs"]),
+    ]
+    mae = [
+        float(sk["persistence_target"]["mae_cfs"]),
+        float(sk["nora_fc_eagle"]["mae_cfs"]),
+        float(sk["nora_fc_eagle_wl"]["mae_cfs"]),
+        float("nan"),
+    ]
+    x = np.arange(len(labels), dtype=float)
+    colors = ["#64748b", "#7aa2c8", "#1b6ca8", "#334155"]
+    fig, axes = plt.subplots(2, 1, figsize=(7.4, 6.2), sharex=True)
+    for ax, vals, ylab in (
+        (axes[0], rmse, "Holdout RMSE (cfs)"),
+        (axes[1], mae, "Holdout MAE (cfs)"),
+    ):
+        bars = ax.bar(x, [0.0 if v != v else v for v in vals], color=colors)
+        ax.set_ylabel(ylab)
+        for rect, v in zip(bars, vals):
+            if v != v:
+                ax.text(rect.get_x() + rect.get_width() / 2, 0.02, "n/a", ha="center", va="bottom", fontsize=8)
+            else:
+                ax.text(
+                    rect.get_x() + rect.get_width() / 2,
+                    rect.get_height(),
+                    f"{v:,.0f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=8,
+                )
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(labels, fontsize=8)
+    fig.suptitle(title, fontsize=11)
     fig.text(0.5, 0.02, subtitle, ha="center", fontsize=8)
-    fig.subplots_adjust(bottom=0.16, top=0.88, left=0.16, right=0.98)
+    fig.subplots_adjust(bottom=0.14, top=0.90, hspace=0.18, left=0.14, right=0.98)
     dest.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(dest, dpi=130)
     plt.close(fig)
@@ -90,7 +119,10 @@ def write_contributions(dest: Path, *, fit: dict[str, Any], title: str, subtitle
 
 
 def write_two(log_dir: Path, *, fit: dict[str, Any]) -> list[Path]:
-    four = fit["skill"]["nora_fc_eagle_wl"]
+    sk = fit["skill"]
+    four = sk["nora_fc_eagle_wl"]
+    three = sk["nora_fc_eagle"]
+    pers = sk["persistence_target"]
     cn = float(four["coef_nora"])
     cf = float(four["coef_fall_creek"])
     ce = float(four["coef_eagle_creek"])
@@ -105,10 +137,12 @@ def write_two(log_dir: Path, *, fit: dict[str, Any]) -> list[Path]:
         write_contributions(
             log_dir / "contributions.png",
             fit=fit,
-            title="Holdout contributions at Centerton",
+            title="Centerton holdout RMSE and MAE",
             subtitle=(
-                f"OLS {cn:.2f} Nora, {cf:.2f} Fall Creek, {ce:.2f} Eagle Creek, {cw:.2f} White Lick. "
-                "Not a routing mass balance."
+                f"plus White Lick {four['rmse_cfs']:,.0f} / {four['mae_cfs']:,.0f} beats "
+                f"stack {three['rmse_cfs']:,.0f} / {three['mae_cfs']:,.0f} and "
+                f"yesterday {pers['rmse_cfs']:,.0f} / {pers['mae_cfs']:,.0f}. "
+                f"OLS {cn:.2f}, {cf:.2f}, {ce:.2f}, {cw:.2f}. Not a routing mass balance."
             ),
         ),
     ]
