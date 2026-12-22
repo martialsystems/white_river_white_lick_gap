@@ -1,6 +1,6 @@
 # Agent notes: white_river_white_lick_gap
 
-Public GitHub. MIT. Question: Does lagged White Lick 00060 plus Nora + Fall Creek + Eagle beat that stack at Centerton on the same WY2019 to 2020 split?
+Public GitHub. MITNC-1.0. Question: Does lagged White Lick 00060 plus Nora + Fall Creek + Eagle beat that stack at Centerton on the same WY2019 to 2020 split?
 
 Science lock: `5c7607f`. Live: 1,447 / 700 vs stack 1,607 / 823 vs persistence 1,795 / 810. Control matches `8e4fdca`. OLS White Lick 3.04; Eagle weight -0.35. Not a pour.
 
